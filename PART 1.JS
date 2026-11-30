@@ -132,3 +132,137 @@ function validarprivacitat() {
     document.getElementById("errorPrivacitat").textContent = "";
     return true;
 }
+
+// VALIDACIÓ PROGRESSIVA
+
+// Cada camp es valida quan l'usuari el modifica o en surt
+nom.addEventListener("blur", validarNom);
+edat.addEventListener("change", validarEdat);
+codiPostal.addEventListener("blur", validarCodi);
+email.addEventListener("blur", validarEmail);
+contrasenya.addEventListener("blur", validarPassword);
+confirmacio.addEventListener("blur", validarConfirmacio);
+privacitat.addEventListener("change", validarPrivacitat);
+
+
+// Comprovem els camps mentre s'escriu
+nom.addEventListener("input", validarNom);
+codiPostal.addEventListener("input", validarCodi);
+email.addEventListener("input", validarEmail);
+contrasenya.addEventListener("input", validarPassword);
+confirmacio.addEventListener("input", validarConfirmacio);
+
+
+// Impedim passar a un altre camp si l'anterior no és correcte
+const camps = [
+    { element: nom, validar: validarNom },
+    { element: edat, validar: validarEdat },
+    { element: codiPostal, validar: validarCodi },
+    { element: email, validar: validarEmail },
+    { element: contrasenya, validar: validarPassword },
+    { element: confirmacio, validar: validarConfirmacio },
+    { element: privacitat, validar: validarPrivacitat }
+];
+
+for (let i = 1; i < camps.length; i++) {
+    camps[i].element.addEventListener("focus", function() {
+
+        if (!camps[i - 1].validar()) {
+            camps[i].element.blur();
+            camps[i - 1].element.focus();
+        }
+
+    });
+}
+
+
+// 8. MOSTRAR O OCULTAR CONTRASENYES
+
+document.getElementById("mostrarPassword").addEventListener("click", function() {
+
+    if (contrasenya.type === "password") {
+        contrasenya.type = "text";
+        this.textContent = "Ocultar";
+    } else {
+        contrasenya.type = "password";
+        this.textContent = "Mostrar";
+    }
+
+});
+
+document.getElementById("mostrarConfirmacio").addEventListener("click", function() {
+
+    if (confirmacio.type === "password") {
+        confirmacio.type = "text";
+        this.textContent = "Ocultar";
+    } else {
+        confirmacio.type = "password";
+        this.textContent = "Mostrar";
+    }
+
+});
+
+
+// 9. ENVIAR FORMULARI
+
+formulari.addEventListener("submit", function(event) {
+
+    // Evitem que la pàgina es recarregui
+    event.preventDefault();
+
+    // Comprovem tots els camps
+    let correcte = validarNom() &&
+        validarEdat() &&
+        validarCodi() &&
+        validarEmail() &&
+        validarPassword() &&
+        validarConfirmacio() &&
+        validarPrivacitat();
+
+    if (correcte) {
+
+        // Mostrem un resum de les dades
+        resultat.innerHTML =
+            "<h3>Registre completat correctament!</h3>" +
+            "<p><strong>Nom:</strong> " + nom.value + "</p>" +
+            "<p><strong>Edat:</strong> " + edat.value + "</p>" +
+            "<p><strong>Codi postal:</strong> " + codiPostal.value + "</p>" +
+            "<p><strong>Correu:</strong> " + email.value + "</p>" +
+            "<p><strong>Privacitat:</strong> Acceptada</p>";
+
+    } else {
+        resultat.textContent = "Revisa els camps que contenen errors.";
+    }
+
+});
+
+// 10. ESBORRAR FORMULARI
+
+formulari.addEventListener("reset", function() {
+
+    // Esborrem els missatges d'error
+    let errors = document.querySelectorAll("small");
+
+    for (let i = 0; i < errors.length; i++) {
+        errors[i].textContent = "";
+    }
+
+    // Esborrem els estils dels camps
+    let campsFormulari = formulari.querySelectorAll("input, select");
+
+    for (let i = 0; i < campsFormulari.length; i++) {
+        campsFormulari[i].classList.remove("correcte", "incorrecte");
+    }
+
+    // Restablim els botons de contrasenya
+    contrasenya.type = "password";
+    confirmacio.type = "password";
+
+    document.getElementById("mostrarPassword").textContent = "Mostrar";
+    document.getElementById("mostrarConfirmacio").textContent = "Mostrar";
+
+    // Esborrem el resultat
+    resultat.textContent = "";
+
+});
+

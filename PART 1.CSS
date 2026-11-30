@@ -13,11 +13,140 @@ body{
     margin:0;
     padding: 20px 15px;
 }
-/* .contenidor{
-    background-color:rgb(215, 250, 228);
+
+.contenidor {
+    background-color: white;
     max-width: 500px;
     margin: auto;
     padding: 30px;
-    border-radius:12px;
-    box-shadow: 0 4px 15px;
-} */
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #245c48;
+}
+
+p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.camp {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #27845e;
+}
+
+small {
+    display: block;
+    color: red;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.password-container {
+    display: flex;
+    gap: 8px;
+}
+
+.password-container input {
+    flex: 1;
+    min-width: 0;
+}
+
+.mostrar {
+    padding: 8px;
+    background-color: #ddd;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.privacitat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.privacitat input {
+    width: auto;
+}
+
+.privacitat label {
+    margin: 0;
+    font-weight: normal;
+}
+
+.botons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.botons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.esborrar {
+    background-color: #777;
+}
+
+.enviar {
+    background-color: #27845e;
+}
+
+.esborrar:hover {
+    background-color: #555;
+}
+
+.enviar:hover {
+    background-color: #196443;
+}
+
+#resultat {
+    margin-top: 20px;
+    color: #245c48;
+    line-height: 1.6;
+}
+
+.correcte {
+    border: 2px solid green;
+}
+
+.incorrecte {
+    border: 2px solid red;
+}
+
+@media (max-width: 550px) {
+    .contenidor {
+        padding: 20px;
+    }
+}
