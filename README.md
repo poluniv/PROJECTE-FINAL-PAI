@@ -13,19 +13,19 @@ En aquesta part hem desenvolupat un formulari web amb HTML, CSS i JavaScript. El
 
 Mitjançant JavaScript, hem incorporat diferents validacions per comprovar que les dades introduïdes siguin correctes. A més, el formulari permet mostrar o ocultar les contrasenyes, esborrar les dades i enviar el formulari quan tots els camps són vàlids.
 
-Part 2: Anàlisi de dades obertes
+## Part 2: Anàlisi de dades obertes
 
 En aquesta part treballem amb dades obertes d'accidents de trànsit de Barcelona, proporcionades per Open Data BCN. Mitjançant JavaScript, analitzem les dades del fitxer CSV i obtenim informació sobre el nombre total d'accidents, el dia de la setmana amb més accidents i els accidents registrats a cada districte.
 
 També hem incorporat un selector que permet consultar el nombre d'accidents d'un districte concret. Aquesta part ens permet practicar el tractament de dades i la generació dinàmica de contingut HTML.
 
-Part 3: Web amb WordPress.com
+## Part 3: Web amb WordPress.com
 
 En aquesta part crearem un lloc web amb WordPress.com dedicat al reciclatge. La web tindrà diferents pàgines amb informació sobre la importància del reciclatge, la separació dels residus i els hàbits sostenibles.
 
 També incorporarem entrades amb contingut i imatges, categories pròpies i un menú de navegació per facilitar l'accés a les diferents seccions. L'objectiu és crear una web informativa i accessible que ajudi a conscienciar sobre la protecció del medi ambient.
 
-Part 4: Web desenvolupada des de zero
+## Part 4: Web desenvolupada des de zero
 
 En aquesta última part desenvoluparem una segona versió de la web sobre el reciclatge, utilitzant HTML, CSS i JavaScript, sense fer servir WordPress ni altres gestors de continguts.
 
