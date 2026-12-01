@@ -1,21 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROJECTE FINAL PAI</title>
-    <link href= "PART 1.CSS" rel="stylesheet" type="text/css">
-</head>
-<body>
-    <h1> FORMULARI DE REGISTRE</h1>
-    
-    <script src="PART 1.JS"></script>
-    <p>"Has de completa cada un dels caps per poder-te registrar"</p>
 
-     <form>
+    <title>PROJECTE FINAL PAI</title>
+
+    <link href="PART 1.CSS" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+
+    <h1>FORMULARI DE REGISTRE</h1>
+
+    <p>Has de completar cada un dels camps per poder-te registrar.</p>
+
+    <form id="formulari">
+
         NOM I COGNOMS:
         <input type="text" id="nom">
-        <br></br>
+        <br><br>
 
         EDAT:
         <select id="edat">
@@ -27,40 +32,40 @@
             <option>56-65</option>
             <option>Més de 65</option>
         </select>
-            <br></br>
+        <br><br>
 
         CODI POSTAL:
         <input type="text" id="codipostal">
-        <br></br>
+        <br><br>
 
         CORREU ELECTRÒNIC:
-        <input type="text" id="email">
-        <br></br>
+        <input type="email" id="email">
+        <br><br>
 
         REPETEIX EL CORREU ELECTRÒNIC:
-        <input type="text" id="email">
-        <br></br>
+        <input type="email" id="email2">
+        <br><br>
 
         CONTRASENYA:
-        <input type="contrasenya" id="contrasenya">
-        <br></br>
-       
+        <input type="password" id="contrasenya">
+        <br><br>
+
         REPETEIX LA CONTRASENYA:
-        <input type="contrasenya" id="confirmació">
-        <br></br>
+        <input type="password" id="confirmacio">
+        <br><br>
 
         ACCEPTO LA POLÍTICA DE PRIVACITAT
         <input type="checkbox" id="privacitat">
-        <br></br>
+        <br><br>
 
         <input type="reset" value="Esborrar">
         <input type="submit" value="Enviar">
-                    
+
     </form>
-    
-        <div id="resultat"></div>
-    </div>
+
+    <div id="resultat"></div>
 
     <script src="PART 1.JS"></script>
+
 </body>
 </html>

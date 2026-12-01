@@ -1,0 +1,121 @@
+/* Estils generals */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f1f5f0;
+    color: #333333;
+}
+
+/* Capçalera */
+header {
+    background-color: #246b45;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin-bottom: 5px;
+}
+
+/* Menú */
+nav {
+    margin-top: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Seccions */
+.seccio {
+    background-color: white;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+h2 {
+    color: #246b45;
+}
+
+/* Imatge */
+img {
+    width: 100%;
+    max-width: 600px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+
+/* Botons dels residus */
+.botons-residus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    background-color: #246b45;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #174b30;
+}
+
+/* Resultat del reciclatge */
+#resultatReciclatge {
+    background-color: #e8f3e9;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 50px;
+}
+
+/* Peu de pàgina */
+footer {
+    background-color: #246b45;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+/* Adaptació a mòbils */
+@media (max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    nav a {
+        display: block;
+        margin: 12px;
+    }
+
+    .seccio {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    .botons-residus {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}
