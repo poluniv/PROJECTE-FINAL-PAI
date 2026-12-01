@@ -1,268 +1,340 @@
-// PART 1:
-// SELECCIONAM ELS ELEMENTS DEL FORMULARI:
 
-let formulari= document.getElementById("Formulari");
-let nom= document.getElementById("Nom");
-let edat= document.getElementById("Edat");
-let codipostal= document.getElementById("Codipostal");  
-let email= document.getElementById("Email");
-let constr= document.getElementById("Constrasenya");
-let confirmacio= document.getElementById("Confirmacio");
-let privacitat= document.getElementById("Privacitat");
-let resultat= document.getElementById("Resultat");
+// PART 1: FORMULARI I VALIDACIONS
 
-// FUNCIÓ PER MOSTRAR ELS ERRORS:
-function mostrarerrors(camp,missatge, iderror) {
-    document.getElementById(iderror). textContent=missatge;
-    camp.style.border="2px solid red";
+// SELECCIONEM ELS ELEMENTS DEL FORMULARI
+
+let formulari = document.getElementById("formulari");
+let nom = document.getElementById("nom");
+let edat = document.getElementById("edat");
+let codipostal = document.getElementById("codipostal");
+let email = document.getElementById("email");
+let email2 = document.getElementById("email2");
+let contrasenya = document.getElementById("contrasenya");
+let confirmacio = document.getElementById("confirmacio");
+let privacitat = document.getElementById("privacitat");
+let resultat = document.getElementById("resultat");
+
+
+// FUNCIO PER MOSTRAR ELS ERRORS
+
+function mostrarerrors(camp, missatge, iderror) {
+    document.getElementById(iderror).textContent = missatge;
+    camp.style.border = "2px solid red";
 }
 
-// FUNCIÓ PER DIR SI UN CAMP ÉS CORRECTE:
+
+// FUNCIO PER INDICAR QUE UN CAMP ES CORRECTE
+
 function campcorrecte(camp, iderror) {
     document.getElementById(iderror).textContent = "";
     camp.style.border = "2px solid green";
 }
-// VALIDAR NOMS I COGNOMS:
-function validarnom(){
-    let valor= nom.ariaValueMax.trim();
 
-    if( valor===""){
-        mostrarerrors(nom, "Has d'introduir el nom i cognoms.", "errornom");
+
+// VALIDAR NOM I COGNOMS
+
+function validarnom() {
+
+    let valor = nom.value.trim();
+
+    if (valor === "") {
+        mostrarerrors(nom, "Has d'introduir el nom i cognoms.", "errorNom");
         return false;
     }
-// // Posem la primera lletra de cada paraula en majúscula
-//     let paraules = valor.split(" ");
 
-//     for (let i = 0; i < paraules.length; i++) {
-//         if (paraules[i].length > 0) {
-//             paraules[i] = paraules[i][0].toUpperCase() +
-//                 paraules[i].substring(1);
-//         }
-//     }
+    let paraules = valor.split(" ");
 
-//     nom.value = paraules.join(" ");
+    if (paraules.length < 2) {
+        mostrarerrors(nom, "Has d'introduir el nom i almenys un cognom.", "errorNom");
+        return false;
+    }
 
-//     campcorrecte(nom, "errorNom");
-//     return true;
+    // Posem la primera lletra de cada paraula en majuscula
+
+    for (let i = 0; i < paraules.length; i++) {
+        if (paraules[i].length > 0) {
+            paraules[i] = paraules[i][0].toUpperCase() +
+                paraules[i].substring(1).toLowerCase();
+        }
+    }
+
+    nom.value = paraules.join(" ");
+
+    campcorrecte(nom, "errorNom");
+    return true;
 }
-// -----------------------------
-// VALIDAR EDAT:
-function validarEdat() {
+
+
+// VALIDAR EDAT
+
+function validaredat() {
+
     if (edat.value === "") {
-        mostrarerrors(edat, "Has de seleccionar un rang d'edat.", "errorEdat");
+        mostrarerrors(edat, "Has de seleccionar una edat.", "errorEdat");
         return false;
     }
+
     campcorrecte(edat, "errorEdat");
     return true;
 }
-// -----------------------------
-// VALIDAR EL CODI POSTAL:
-function validarcodi() {
-    let valor = codiPostal.value;
 
-    if (valor.length != 5) {
-        mostrarerrors(codiPostal, "El codi postal ha de tenir 5 dígits.", "errorCodi");
+
+// VALIDAR CODI POSTAL
+
+function validarcodi() {
+
+    let valor = codipostal.value;
+
+    if (valor.length !== 5) {
+        mostrarerrors(codipostal, "El codi postal ha de tenir 5 digits.", "errorCodi");
         return false;
     }
-    if (isNaN(valor)) {
-        mostrarerrors(codiPostal, "El codi postal només pot tenir números.", "errorCodi");
-        return false;
+
+    for (let i = 0; i < valor.length; i++) {
+
+        if (valor[i] < "0" || valor[i] > "9") {
+            mostrarerrors(codipostal, "El codi postal nomes pot tenir numeros.", "errorCodi");
+            return false;
+        }
     }
-    campcorrecte(codiPostal, "errorCodi");
+
+    campcorrecte(codipostal, "errorCodi");
     return true;
 }
-// VALIDAR EMAIL:
+
+
+// VALIDAR CORREU ELECTRONIC
+
 function validaremail() {
 
     let valor = email.value;
+    let arrova = valor.indexOf("@");
+    let punt = valor.lastIndexOf(".");
 
-    if (!valor.includes("@") || !valor.includes(".")) {
-        mostrarerrors(email, "El correu ha de contenir una @ i un punt.", "errorEmail");
+    if (arrova < 1 || arrova !== valor.lastIndexOf("@") ||
+        punt < arrova + 2 || punt === valor.length - 1) {
+
+        mostrarerrors(email, "Introdueix un correu electronic valid.", "errorEmail");
         return false;
     }
 
     campcorrecte(email, "errorEmail");
     return true;
 }
-// VALIDAR CONTRASENYA:
+
+
+// VALIDAR CONFIRMACIO DEL CORREU
+
+function validaremail2() {
+
+    if (email2.value === "" || email2.value !== email.value) {
+        mostrarerrors(email2, "Els correus electronics no coincideixen.", "errorEmail2");
+        return false;
+    }
+
+    campcorrecte(email2, "errorEmail2");
+    return true;
+}
+
+
+// VALIDAR CONTRASENYA
+
 function validarcontrasenya() {
 
     let valor = contrasenya.value;
+    let majuscula = false;
+    let minuscula = false;
+    let numeros = 0;
+    let especial = false;
 
     if (valor.length < 8) {
-        mostrarerrors(contrasenya, "La contrasenya ha de tenir mínim 8 caràcters.", "errorPassword");
+        mostrarerrors(contrasenya, "Ha de tenir almenys 8 caracters.", "errorPassword");
         return false;
     }
-    if (!valor.match(/[A-Z]/)) {
-        mostrarerrors(contrasenya, "Falta una majúscula.", "errorPassword");
+
+    for (let i = 0; i < valor.length; i++) {
+
+        let lletra = valor[i];
+
+        if (lletra >= "A" && lletra <= "Z") {
+            majuscula = true;
+        }
+
+        if (lletra >= "a" && lletra <= "z") {
+            minuscula = true;
+        }
+
+        if (lletra >= "0" && lletra <= "9") {
+            numeros++;
+        }
+
+        if ("!@#$%&?".includes(lletra)) {
+            especial = true;
+        }
+    }
+
+    if (majuscula === false) {
+        mostrarerrors(contrasenya, "Necessites una lletra majuscula.", "errorPassword");
         return false;
     }
-    if (!valor.match(/[a-z]/)) {
-        mostrarerrors(contrasenya, "Falta una minúscula.", "errorPassword");
+
+    if (minuscula === false) {
+        mostrarerrors(contrasenya, "Necessites una lletra minuscula.", "errorPassword");
         return false;
     }
-    if (!valor.match(/[0-9].*[0-9]/)) {
-        mostrarerrors(contrasenya, "Necessites dos números.", "errorPassword");
+
+    if (numeros < 2) {
+        mostrarerrors(contrasenya, "Necessites almenys dos numeros.", "errorPassword");
         return false;
     }
-    if (!valor.match(/[!@#$%&?]/)) {
-        mostrarerrors(contrasenya, "Falta un signe especial.", "errorPassword");
+
+    if (especial === false) {
+        mostrarerrors(contrasenya, "Necessites un caracter especial (!@#$%&?).", "errorPassword");
         return false;
     }
+
     campcorrecte(contrasenya, "errorPassword");
     return true;
 }
-// VALIDAR CONFIRMACIÓ DE CONTRASENYA:
+
+
+// VALIDAR CONFIRMACIO DE LA CONTRASENYA
+
 function validarconfirmacio() {
 
-    if (confirmacio.value != contrasenya.value || confirmacio.value == "") {
+    if (confirmacio.value === "" || confirmacio.value !== contrasenya.value) {
         mostrarerrors(confirmacio, "Les contrasenyes no coincideixen.", "errorConfirmacio");
         return false;
     }
+
     campcorrecte(confirmacio, "errorConfirmacio");
     return true;
 }
-// VALIDAR PRIVACITAT:
+
+
+// VALIDAR POLITICA DE PRIVACITAT
+
 function validarprivacitat() {
 
-    if (privacitat.checked == false) {
-        document.getElementById("errorPrivacitat").textContent = "Has d'acceptar la política de privacitat.";
+    if (privacitat.checked === false) {
+        document.getElementById("errorPrivacitat").textContent =
+            "Has d'acceptar la politica de privacitat.";
         return false;
     }
+
     document.getElementById("errorPrivacitat").textContent = "";
     return true;
 }
 
-// VALIDACIÓ PROGRESSIVA
 
-// Cada camp es valida quan l'usuari el modifica o en surt
-nom.addEventListener("blur", validarNom);
-edat.addEventListener("change", validarEdat);
-codiPostal.addEventListener("blur", validarCodi);
-email.addEventListener("blur", validarEmail);
-contrasenya.addEventListener("blur", validarPassword);
-confirmacio.addEventListener("blur", validarConfirmacio);
-privacitat.addEventListener("change", validarPrivacitat);
+// VALIDACIO PROGRESSIVA
 
-
-// Comprovem els camps mentre s'escriu
-nom.addEventListener("input", validarNom);
-codiPostal.addEventListener("input", validarCodi);
-email.addEventListener("input", validarEmail);
-contrasenya.addEventListener("input", validarPassword);
-confirmacio.addEventListener("input", validarConfirmacio);
+nom.addEventListener("blur", validarnom);
+edat.addEventListener("change", validaredat);
+codipostal.addEventListener("blur", validarcodi);
+email.addEventListener("blur", validaremail);
+email2.addEventListener("blur", validaremail2);
+contrasenya.addEventListener("blur", validarcontrasenya);
+confirmacio.addEventListener("blur", validarconfirmacio);
+privacitat.addEventListener("change", validarprivacitat);
 
 
-// Impedim passar a un altre camp si l'anterior no és correcte
-const camps = [
-    { element: nom, validar: validarNom },
-    { element: edat, validar: validarEdat },
-    { element: codiPostal, validar: validarCodi },
-    { element: email, validar: validarEmail },
-    { element: contrasenya, validar: validarPassword },
-    { element: confirmacio, validar: validarConfirmacio },
-    { element: privacitat, validar: validarPrivacitat }
-];
+// VALIDAR QUAN ES MODIFIQUEN ELS CAMPS
 
-for (let i = 1; i < camps.length; i++) {
-    camps[i].element.addEventListener("focus", function() {
-
-        if (!camps[i - 1].validar()) {
-            camps[i].element.blur();
-            camps[i - 1].element.focus();
-        }
-
-    });
-}
+nom.addEventListener("input", validarnom);
+codipostal.addEventListener("input", validarcodi);
+email.addEventListener("input", validaremail);
+email2.addEventListener("input", validaremail2);
+contrasenya.addEventListener("input", validarcontrasenya);
+confirmacio.addEventListener("input", validarconfirmacio);
 
 
-// 8. MOSTRAR O OCULTAR CONTRASENYES
+// MOSTRAR I AMAGAR LA CONTRASENYA
 
-document.getElementById("mostrarPassword").addEventListener("click", function() {
+let mostrarPassword = document.getElementById("mostrarPassword");
+
+mostrarPassword.addEventListener("click", function() {
 
     if (contrasenya.type === "password") {
         contrasenya.type = "text";
-        this.textContent = "Ocultar";
+        mostrarPassword.textContent = "Amagar";
     } else {
         contrasenya.type = "password";
-        this.textContent = "Mostrar";
+        mostrarPassword.textContent = "Mostrar";
     }
-
 });
 
-document.getElementById("mostrarConfirmacio").addEventListener("click", function() {
+
+// MOSTRAR I AMAGAR LA CONFIRMACIO
+
+let mostrarConfirmacio = document.getElementById("mostrarConfirmacio");
+
+mostrarConfirmacio.addEventListener("click", function() {
 
     if (confirmacio.type === "password") {
         confirmacio.type = "text";
-        this.textContent = "Ocultar";
+        mostrarConfirmacio.textContent = "Amagar";
     } else {
         confirmacio.type = "password";
-        this.textContent = "Mostrar";
+        mostrarConfirmacio.textContent = "Mostrar";
     }
-
 });
 
 
-// 9. ENVIAR FORMULARI
+// ENVIAR EL FORMULARI
 
 formulari.addEventListener("submit", function(event) {
 
-    // Evitem que la pàgina es recarregui
     event.preventDefault();
 
-    // Comprovem tots els camps
-    let correcte = validarNom() &&
-        validarEdat() &&
-        validarCodi() &&
-        validarEmail() &&
-        validarPassword() &&
-        validarConfirmacio() &&
-        validarPrivacitat();
+    let correcte = true;
 
-    if (correcte) {
+    if (!validarnom()) correcte = false;
+    if (!validaredat()) correcte = false;
+    if (!validarcodi()) correcte = false;
+    if (!validaremail()) correcte = false;
+    if (!validaremail2()) correcte = false;
+    if (!validarcontrasenya()) correcte = false;
+    if (!validarconfirmacio()) correcte = false;
+    if (!validarprivacitat()) correcte = false;
 
-        // Mostrem un resum de les dades
-        resultat.innerHTML =
-            "<h3>Registre completat correctament!</h3>" +
-            "<p><strong>Nom:</strong> " + nom.value + "</p>" +
-            "<p><strong>Edat:</strong> " + edat.value + "</p>" +
-            "<p><strong>Codi postal:</strong> " + codiPostal.value + "</p>" +
-            "<p><strong>Correu:</strong> " + email.value + "</p>" +
-            "<p><strong>Privacitat:</strong> Acceptada</p>";
+    if (correcte === true) {
+
+        resultat.textContent =
+            "REGISTRE COMPLETAT CORRECTAMENT! " +
+            "Nom: " + nom.value +
+            " | Edat: " + edat.value +
+            " | Codi postal: " + codipostal.value +
+            " | Correu: " + email.value;
 
     } else {
+
         resultat.textContent = "Revisa els camps que contenen errors.";
     }
-
 });
 
-// 10. ESBORRAR FORMULARI
+
+// ESBORRAR EL FORMULARI
 
 formulari.addEventListener("reset", function() {
 
-    // Esborrem els missatges d'error
     let errors = document.querySelectorAll("small");
 
     for (let i = 0; i < errors.length; i++) {
         errors[i].textContent = "";
     }
 
-    // Esborrem els estils dels camps
-    let campsFormulari = formulari.querySelectorAll("input, select");
+    let camps = formulari.querySelectorAll("input, select");
 
-    for (let i = 0; i < campsFormulari.length; i++) {
-        campsFormulari[i].classList.remove("correcte", "incorrecte");
+    for (let i = 0; i < camps.length; i++) {
+        camps[i].style.border = "";
     }
 
-    // Restablim els botons de contrasenya
+    resultat.textContent = "";
+
     contrasenya.type = "password";
     confirmacio.type = "password";
 
-    document.getElementById("mostrarPassword").textContent = "Mostrar";
-    document.getElementById("mostrarConfirmacio").textContent = "Mostrar";
-
-    // Esborrem el resultat
-    resultat.textContent = "";
-
+    mostrarPassword.textContent = "Mostrar";
+    mostrarConfirmacio.textContent = "Mostrar";
 });
-

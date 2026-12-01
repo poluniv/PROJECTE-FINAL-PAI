@@ -1,25 +1,23 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>PROJECTE FINAL PAI</title>
-
     <link href="PART 1.CSS" rel="stylesheet" type="text/css">
 </head>
 
 <body>
 
     <h1>FORMULARI DE REGISTRE</h1>
-
     <p>Has de completar cada un dels camps per poder-te registrar.</p>
 
     <form id="formulari">
 
         NOM I COGNOMS:
         <input type="text" id="nom">
+        <small id="errorNom"></small>
         <br><br>
 
         EDAT:
@@ -32,30 +30,39 @@
             <option>56-65</option>
             <option>Més de 65</option>
         </select>
+        <small id="errorEdat"></small>
         <br><br>
 
         CODI POSTAL:
         <input type="text" id="codipostal">
+        <small id="errorCodi"></small>
         <br><br>
 
         CORREU ELECTRÒNIC:
         <input type="email" id="email">
+        <small id="errorEmail"></small>
         <br><br>
 
         REPETEIX EL CORREU ELECTRÒNIC:
         <input type="email" id="email2">
+        <small id="errorEmail2"></small>
         <br><br>
 
         CONTRASENYA:
         <input type="password" id="contrasenya">
+        <button type="button" id="mostrarPassword">Mostrar</button>
+        <small id="errorPassword"></small>
         <br><br>
 
         REPETEIX LA CONTRASENYA:
         <input type="password" id="confirmacio">
+        <button type="button" id="mostrarConfirmacio">Mostrar</button>
+        <small id="errorConfirmacio"></small>
         <br><br>
 
         ACCEPTO LA POLÍTICA DE PRIVACITAT
         <input type="checkbox" id="privacitat">
+        <small id="errorPrivacitat"></small>
         <br><br>
 
         <input type="reset" value="Esborrar">

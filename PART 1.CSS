@@ -25,7 +25,7 @@ body{
 
 h1 {
     text-align: center;
-    color: #245c48;
+    color:green;
 }
 
 p {
@@ -55,7 +55,7 @@ input, select {
 
 input:focus, select:focus {
     outline: none;
-    border-color: #27845e;
+    border-color: green;
 }
 
 small {
@@ -77,7 +77,7 @@ small {
 
 .mostrar {
     padding: 8px;
-    background-color: #ddd;
+    background-color:white;
     border: none;
     border-radius: 6px;
     cursor: pointer;
@@ -120,7 +120,7 @@ small {
 }
 
 .enviar {
-    background-color: #27845e;
+    background-color:green;
 }
 
 .esborrar:hover {
@@ -128,12 +128,12 @@ small {
 }
 
 .enviar:hover {
-    background-color: #196443;
+    background-color: green;
 }
 
 #resultat {
     margin-top: 20px;
-    color: #245c48;
+    color: green;
     line-height: 1.6;
 }
 
@@ -143,10 +143,4 @@ small {
 
 .incorrecte {
     border: 2px solid red;
-}
-
-@media (max-width: 550px) {
-    .contenidor {
-        padding: 20px;
-    }
 }
