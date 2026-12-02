@@ -19,7 +19,7 @@ En aquesta part treballem amb dades obertes d'accidents de trànsit de Barcelona
 
 També hem incorporat un selector que permet consultar el nombre d'accidents d'un districte concret. Aquesta part ens permet practicar el tractament de dades i la generació dinàmica de contingut HTML.
 
-## Part 3: Web amb WordPress.com ---> acabada
+## Part 3: Web amb WordPress.com ---> En construció, falten afegir elements, imatges, info...
 
 En aquesta part crearem un lloc web amb WordPress.com dedicat al reciclatge. La web tindrà diferents pàgines amb informació sobre la importància del reciclatge, la separació dels residus i els hàbits sostenibles.
 
