@@ -30,7 +30,7 @@ h1 {
 
 p {
     text-align: center;
-    color: #666;
+    color:grey;
     margin-bottom: 25px;
 }
 
@@ -47,7 +47,7 @@ label {
 input, select {
     width: 100%;
     padding: 11px;
-    border: 1px solid #ccc;
+    border: 1px solid white;
     border-radius: 6px;
     box-sizing: border-box;
     font-size: 15px;
@@ -116,7 +116,7 @@ small {
 }
 
 .esborrar {
-    background-color: #777;
+    background-color:grey;
 }
 
 .enviar {
@@ -124,7 +124,7 @@ small {
 }
 
 .esborrar:hover {
-    background-color: #555;
+    background-color: grey;
 }
 
 .enviar:hover {

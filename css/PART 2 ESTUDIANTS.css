@@ -6,14 +6,14 @@
 /* Estil general dels resultats */
 #resultats {
     font-family: Arial, sans-serif;
-    color: #333333;
+    color: black;
     margin: 20px;
 }
 
 /* Títols dels exercicis */
 #resultats h3 {
-    color: #1b4965;
-    background-color: #e8f1f5;
+    color:blue;
+    background-color: white;
     padding: 10px;
     border-radius: 5px;
 }
@@ -26,7 +26,7 @@
 
 /* Llista d'accidents per districte */
 .llista-districtes {
-    background-color: #f2f2f2;
+    background-color: white;
     padding: 15px 35px;
     border-radius: 5px;
 }
@@ -39,8 +39,8 @@
 
 /* Resultat del districte seleccionat */
 #totalDistricte {
-    background-color: #dcefe4;
-    color: #245c3a;
+    background-color: white;
+    color: dark green;
     padding: 12px;
     border-radius: 5px;
     font-weight: bold;
