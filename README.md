@@ -7,6 +7,6 @@ PROJECTE FINAL PAI
 
 ## Part 2: Anàlisi de dades obertes---> Acabat
 
-## Part 3: Web amb WordPress.com ---> En construció, falten afegir elements, imatges, info...
+## Part 3: Web amb WordPress.com (està al document amb un link independent) ---> En construció, falten afegir elements, imatges, info...
 
-## Part 4: Web desenvolupada des de zero ---> En construció, està començada pero falten coses a retocar i millorar
+## Part 4: Web desenvolupada des de zero (està a la carpeta js) ---> En construció, està començada pero falten coses a retocar i millorar
