@@ -9,13 +9,13 @@ body{
     font-family: Arial, sans-serif;
     font-weight: normal;
     font-style:italic;
-    background-color:white;
+    background-color: white;
     margin:0;
     padding: 20px 15px;
 }
 
 .contenidor {
-    background-color: white;
+    background-color: grey;
     max-width: 500px;
     margin: auto;
     padding: 30px;
@@ -47,7 +47,7 @@ label {
 input, select {
     width: 100%;
     padding: 11px;
-    border: 1px solid white;
+    border: 1px solid grey;
     border-radius: 6px;
     box-sizing: border-box;
     font-size: 15px;
