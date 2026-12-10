@@ -1,3 +1,5 @@
+// JO
+
 /*
   Treballa amb la variable global obj, que conté un array d'objectes amb els
   accidents carregats. No modifiquis el contingut de js/script.js.

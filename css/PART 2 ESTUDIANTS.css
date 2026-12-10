@@ -1,3 +1,5 @@
+/* JO */
+
 /*
   Afegeix aquí els estils que necessitis per presentar els resultats dels
   exercicis. Els estils generals de la interfície es mantenen a style.css.
@@ -34,7 +36,7 @@
 /* Cada districte de la llista */
 .llista-districtes li {
     padding: 8px;
-    border-bottom: 1px solid #cccccc;
+    border-bottom: 1px solid WHITE;
 }
 
 /* Resultat del districte seleccionat */

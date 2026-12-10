@@ -1,3 +1,5 @@
+// MARC
+
 // Taula global amb els accidents que pot utilitzar l'alumnat.
 let obj = [];
 
