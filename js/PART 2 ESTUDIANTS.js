@@ -1,14 +1,4 @@
 // JO
-
-/*
-  Treballa amb la variable global obj, que conté un array d'objectes amb els
-  accidents carregats. No modifiquis el contingut de js/script.js.
-
-  Després de completar una funció, crea l'esdeveniment corresponent sobre
-  l'enllaç del menú. Aquesta connexió també forma part de l'exercici.
-*/
-
-
 /* PART 2 - ANALISI D'ACCIDENTS DE BARCELONA */
 
 // Exercici 2.1
