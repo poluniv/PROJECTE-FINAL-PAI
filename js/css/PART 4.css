@@ -14,6 +14,20 @@ header {
     padding: 50px;
 }
 
+.capcalera {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  padding: 15px 25px;
+}
+
+
+.contingut-capcalera {
+  flex: 1;
+  text-align: center;
+}
+
 header h1 {
     margin-bottom: 15px;
 }
